@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tap Five</title><style>*{box-sizing:border-box}body{background:#122034;color:white;font:20px system-ui;text-align:center;margin:0}button{padding:16px 32px;font:24px system-ui;border-radius:48px;border:0;background:#8cf5ba;color:#122034;cursor:pointer}section{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;padding:20px}section[hidden]{display:none}#disc{position:absolute;width:80px;height:80px;padding:0;border-radius:50%;transform:translate(-50%,-50%)}#board{align-content:start}</style><section data-screen="title" id="welcome"><h1>Tap Five</h1><p>Hit five discs. Tap, click or press Space.</p><button id="start">Start</button></section><section id="board" hidden><h2 id="score">Hits 0 / 5</h2><button id="disc" style="left:50%;top:55%">1</button></section><section id="finish" hidden><h1>Five hits!</h1><button id="retry">Play again</button></section><script>
+const el=id=>document.getElementById(id);let n=0;
+function step(){el("score").textContent="Hits "+n+" / 5";el("disc").textContent=n+1;el("disc").style.left=(20+n*41%60)+"%";el("disc").style.top=(36+n*27%43)+"%"}
+function begin(){n=0;el("welcome").hidden=el("finish").hidden=true;el("board").hidden=false;step()}
+el("start").onclick=el("retry").onclick=begin;
+el("disc").onclick=()=>{if(++n===5){el("board").hidden=true;el("finish").hidden=false}else step()};
+document.onkeydown=e=>{if(e.code==="Space"){e.preventDefault();if(!e.repeat)el(!el("welcome").hidden?"start":el("board").hidden?"retry":"disc").click()}}
+</script></html>
